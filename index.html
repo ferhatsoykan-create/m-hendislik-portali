@@ -120,10 +120,10 @@ article.topo .box.b0{background:#F2F2F2;border-left:5px solid #404040} article.t
 "use strict";
 (function () {
   // ------------------------------------------------------------------ yapı
-  var N_TOP = 10, N_DONEM = 8, N_DERS = 8;
+  var N_TOP = 20, N_DONEM = 8, N_DERS = 8;
   var DONEMLI_TOP = [0];                       // dönem alt sekmeleri olan ana sekmeler
-  var VARSAYILAN = { "t0.d0.c0": "Topoloji", "t0.d0.c1": "Kriptografi" };
-  var ICERIK = { "t0.d0.c0": "topo", "t0.d0.c1": "kripto" };   // içerik yüklü ders sekmeleri
+  var VARSAYILAN = { "t0.d0.c0": "Topoloji", "t19": "Kriptografi" };
+  var ICERIK = { "t0.d0.c0": "topo", "t19": "kripto" };   // içerik yüklü ders sekmeleri
 
   // ------------------------------------------------------------------ kalıcı depo (IndexedDB, olmazsa bellek)
   var depo = { adlar: {}, notlar: {}, durum: {} }, db = null;
@@ -204,11 +204,12 @@ article.topo .box.b0{background:#F2F2F2;border-left:5px solid #404040} article.t
       function (i) { S.top = i; durumYaz(); ciz(); }, function (i) { return "t" + i; });
     var donemli = DONEMLI_TOP.indexOf(t) >= 0;
     r2.hidden = !donemli; r3.hidden = true; tKisim.textContent = tKonu.textContent = "";
+    if (!donemli && ICERIK["t" + t]) return kitapPaneli(ICERIK["t" + t], ad("t" + t, "Bölüm " + (t + 1)));
     if (!donemli) return notPaneli("t" + t, ad("t" + t, "Bölüm " + (t + 1)), "Bu ana sekmeye henüz dönem ve ders eklenmedi. Aşağıdaki alana not yazabilirsiniz.");
     var d = S.donem[t] || 0, dk = "t" + t + ".d" + d;
     sekmeler(tDonem, N_DONEM, d, function (i) { return ad("t" + t + ".d" + i, (i + 1) + ". Dönem"); },
       function (i) { S.donem[t] = i; durumYaz(); ciz(); }, function (i) { return "t" + t + ".d" + i; });
-    var c = S.ders[dk]; if (c == null) c = (dk === "t0.d0") ? 1 : 0;
+    var c = S.ders[dk]; if (c == null) c = 0;
     sekmeler(tDers, N_DERS, c, function (i) { return ad(dk + ".c" + i, "Ders " + (i + 1)); },
       function (i) { S.ders[dk] = i; durumYaz(); ciz(); }, function (i) { return dk + ".c" + i; });
     var key = dk + ".c" + c;
