@@ -8,7 +8,7 @@
 :root{--navy:#1f3864;--blue:#2e75b6;--ink:#1c2430;--mut:#5b6677;--line:#d6dde8;--bg:#f3f5f9;--card:#fff;--ok:#1e7b3a;--bad:#b3261e}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+body{margin:0;overflow-x:hidden;font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
 header.top{height:10vh;min-height:84px;max-height:120px;background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.15);display:flex;flex-direction:column}
 header.top .row{flex:0 0 33.334%;min-height:0;display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid var(--line)}
 header.top .row[hidden]{display:flex;visibility:hidden}
@@ -22,7 +22,7 @@ header.top .sep{flex:none;width:1px;align-self:stretch;margin:5px 2px;background
 .l1 button{color:#dfe7f5;background:rgba(255,255,255,.08)}
 .l1 button:hover{background:rgba(255,255,255,.18)}
 .l1 button[aria-selected=true]{background:#fff;color:var(--navy);font-weight:600}
-main{max-width:1180px;margin:0 auto;padding:4px 8px 60px}
+main{max-width:none;margin:0;padding:0 0 60px}
 .l2 button{background:#e3ebf7;color:var(--navy)}
 .l2 button:hover{background:#d2def2}
 .l2 button[aria-selected=true]{background:var(--blue);color:#fff;font-weight:600}
@@ -36,9 +36,9 @@ main{max-width:1180px;margin:0 auto;padding:4px 8px 60px}
 .l5 button:hover{border-color:var(--blue)}
 .l5 button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .seviye{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);padding:8px 10px 0}
-#panel{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:6px 0;padding:4px 0 20px;min-height:320px}
+#panel{background:var(--card);border:0;border-radius:0;margin:0;padding:4px 0 20px;min-height:calc(90vh - 60px)}
 .grupalt{color:var(--mut);font-size:13px;padding:0 12px 4px}
-article{padding:6px 26px 10px;max-width:920px;margin:0 auto;overflow-wrap:anywhere}
+article{padding:6px 12px 10px;max-width:none;margin:0;overflow-wrap:anywhere}
 article h2{color:var(--navy);font-size:26px;line-height:1.25;margin:14px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--blue)}
 article h3{color:var(--blue);font-size:19px;margin:28px 0 8px;scroll-margin-top:13vh}
 article h4{color:var(--navy);font-size:16px;margin:20px 0 6px}
@@ -75,7 +75,7 @@ table.sm{font-size:12px}table.sm th,table.sm td{padding:3px 4px}table.sm.mono td
 details.key{margin:14px 0;border:1px dashed var(--line);border-radius:8px;padding:8px 12px;background:#fafbfd}
 details.key summary{cursor:pointer;color:var(--navy);font-weight:600}
 details.key p{margin:8px 0 0;text-align:left;line-height:2}
-.bos{padding:18px 26px;max-width:920px;margin:0 auto}
+.bos{padding:14px 12px;max-width:none;margin:0}
 .bos h2{color:var(--navy);margin:6px 0 4px;font-size:22px}
 .bos p{color:var(--mut);margin:0 0 12px}
 .bos textarea{width:100%;min-height:340px;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;resize:vertical;line-height:1.55}
@@ -86,7 +86,7 @@ details.key p{margin:8px 0 0;text-align:left;line-height:2}
 .gez button:last-child{text-align:right;margin-left:auto}
 #yukari{position:fixed;right:16px;bottom:16px;width:42px;height:42px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);display:none;z-index:30}
 .adgir{flex:none;font:inherit;font-size:12px;padding:1px 6px;border:2px solid #ffb000;border-radius:8px;background:#fffbe8;color:#222;max-width:100%}
-@media (max-width:640px){header.top h1{display:none}article{padding:6px 14px}article h2{font-size:22px}main{padding:4px 2px 60px}}
+@media (max-width:640px){header.top h1{display:none}article{padding:6px 14px}article h2{font-size:22px}article{padding:6px 10px 10px}.bos{padding:12px 10px}}
 @media print{header.top,.tabs,.seviye,#yukari,.skor,.gez{display:none!important}#panel{border:0}body{background:#fff}}
 /* Topoloji kitabı */
 article.topo .box{border-radius:6px;padding:10px 14px 4px;margin:12px 0 16px}
