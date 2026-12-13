@@ -9,18 +9,20 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
-header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-header.top .bar{display:flex;align-items:baseline;gap:14px;padding:10px 18px 4px;flex-wrap:wrap}
-header.top h1{margin:0;font-size:20px;letter-spacing:.3px}
-header.top .hint{font-size:12px;opacity:.7}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:8px 18px}
-.tabs button{font:inherit;font-size:14px;border:1px solid transparent;border-radius:8px;padding:6px 12px;cursor:pointer;background:transparent;color:inherit;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+header.top{height:10vh;min-height:84px;max-height:120px;background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.15);display:flex;flex-direction:column}
+header.top .row{flex:0 0 33.334%;min-height:0;display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid var(--line)}
+header.top .row[hidden]{display:flex;visibility:hidden}
+header.top .r1{background:var(--navy);color:#fff;border:0}
+header.top h1{margin:0;font-size:14px;white-space:nowrap;flex:none;letter-spacing:.2px}
+header.top .sep{flex:none;width:1px;align-self:stretch;margin:5px 2px;background:var(--line)}
+.tabs{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;min-width:0;align-items:center;height:100%}
+#t-donem{flex:0 1 auto;max-width:45%}#t-ders{flex:1 1 0}#t-kisim{flex:0 1 auto;max-width:40%}#t-konu{flex:1 1 0}
+.tabs button{flex:none;font:inherit;font-size:12px;line-height:1.35;border:1px solid transparent;border-radius:6px;padding:2px 8px;cursor:pointer;background:transparent;color:inherit;white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}
 .tabs button:focus-visible{outline:2px solid #ffb000;outline-offset:1px}
 .l1 button{color:#dfe7f5;background:rgba(255,255,255,.08)}
 .l1 button:hover{background:rgba(255,255,255,.18)}
 .l1 button[aria-selected=true]{background:#fff;color:var(--navy);font-weight:600}
-main{max-width:1180px;margin:0 auto;padding:6px 10px 60px}
-.l2,.l3,.l4,.l5{padding:6px 8px}
+main{max-width:1180px;margin:0 auto;padding:4px 8px 60px}
 .l2 button{background:#e3ebf7;color:var(--navy)}
 .l2 button:hover{background:#d2def2}
 .l2 button[aria-selected=true]{background:var(--blue);color:#fff;font-weight:600}
@@ -30,16 +32,15 @@ main{max-width:1180px;margin:0 auto;padding:6px 10px 60px}
 .l3 button.dolu::after{content:"●";font-size:9px;margin-left:6px;color:#3aa35b;vertical-align:middle}
 .l4 button{background:#eef1f6;color:var(--navy);font-weight:600}
 .l4 button[aria-selected=true]{background:#ffd966;color:#3a2c00}
-.l5{gap:5px}
-.l5 button{background:#fff;border-color:var(--line);font-size:13px;padding:4px 10px;border-radius:999px}
+.l5 button{background:#fff;border-color:var(--line)}
 .l5 button:hover{border-color:var(--blue)}
 .l5 button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .seviye{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);padding:8px 10px 0}
-#panel{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px;padding:8px 0 20px;min-height:320px}
+#panel{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:6px 0;padding:4px 0 20px;min-height:320px}
 .grupalt{color:var(--mut);font-size:13px;padding:0 12px 4px}
 article{padding:6px 26px 10px;max-width:920px;margin:0 auto;overflow-wrap:anywhere}
 article h2{color:var(--navy);font-size:26px;line-height:1.25;margin:14px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--blue)}
-article h3{color:var(--blue);font-size:19px;margin:28px 0 8px;scroll-margin-top:110px}
+article h3{color:var(--blue);font-size:19px;margin:28px 0 8px;scroll-margin-top:13vh}
 article h4{color:var(--navy);font-size:16px;margin:20px 0 6px}
 article h4.qh{border-top:2px solid var(--blue);padding-top:12px;margin-top:30px;font-size:18px}
 article p{margin:0 0 12px;text-align:justify;hyphens:auto}
@@ -84,8 +85,8 @@ details.key p{margin:8px 0 0;text-align:left;line-height:2}
 .gez button:hover{border-color:var(--blue)}
 .gez button:last-child{text-align:right;margin-left:auto}
 #yukari{position:fixed;right:16px;bottom:16px;width:42px;height:42px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);display:none;z-index:30}
-.adgir{font:inherit;font-size:14px;padding:5px 8px;border:2px solid #ffb000;border-radius:8px;background:#fffbe8;color:#222;max-width:100%}
-@media (max-width:640px){header.top{position:static}article h3{scroll-margin-top:10px}article{padding:6px 14px}article h2{font-size:22px}.tabs{padding:6px 10px}main{padding:4px 2px 60px}#panel{margin:6px 2px}}
+.adgir{flex:none;font:inherit;font-size:12px;padding:1px 6px;border:2px solid #ffb000;border-radius:8px;background:#fffbe8;color:#222;max-width:100%}
+@media (max-width:640px){header.top h1{display:none}article{padding:6px 14px}article h2{font-size:22px}main{padding:4px 2px 60px}}
 @media print{header.top,.tabs,.seviye,#yukari,.skor,.gez{display:none!important}#panel{border:0}body{background:#fff}}
 /* Topoloji kitabı */
 article.topo .box{border-radius:6px;padding:10px 14px 4px;margin:12px 0 16px}
@@ -104,14 +105,11 @@ article.topo .box.b0{background:#F2F2F2;border-left:5px solid #404040} article.t
 </head>
 <body>
 <header class="top">
-  <div class="bar"><h1>Mühendislik Fakültesi</h1><span class="hint">Sekme adını değiştirmek için çift tıklayın</span></div>
-  <nav class="tabs l1" id="t-top" role="tablist" aria-label="Ana sekmeler"></nav>
+  <div class="row r1"><h1 title="Sekme adını değiştirmek için çift tıklayın">Mühendislik Fakültesi</h1><nav class="tabs l1" id="t-top" role="tablist" aria-label="Ana sekmeler"></nav></div>
+  <div class="row" id="r2"><nav class="tabs l2" id="t-donem" role="tablist" aria-label="Dönemler"></nav><i class="sep"></i><nav class="tabs l3" id="t-ders" role="tablist" aria-label="Dersler"></nav></div>
+  <div class="row" id="r3"><nav class="tabs l4" id="t-kisim" role="tablist" aria-label="Kısımlar"></nav><i class="sep"></i><nav class="tabs l5" id="t-konu" role="tablist" aria-label="Konular"></nav></div>
 </header>
 <main>
-  <div class="seviye" id="s-donem">Dönem</div>
-  <nav class="tabs l2" id="t-donem" role="tablist" aria-label="Dönemler"></nav>
-  <div class="seviye" id="s-ders">Ders</div>
-  <nav class="tabs l3" id="t-ders" role="tablist" aria-label="Dersler"></nav>
   <section id="panel"></section>
 </main>
 <button id="yukari" title="Başa dön" aria-label="Başa dön">↑</button>
@@ -174,6 +172,11 @@ article.topo .box.b0{background:#F2F2F2;border-left:5px solid #404040} article.t
       }
       nav.appendChild(b);
     })(i);
+    var sec = nav.children[secili];                 // seçili sekmeyi görünür alana kaydır
+    if (sec) requestAnimationFrame(function () {
+      var l = sec.offsetLeft - nav.offsetLeft;
+      if (l < nav.scrollLeft || l + sec.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = l - (nav.clientWidth - sec.offsetWidth) / 2;
+    });
   }
   function adDuzenle(b, key) {
     var eski = b.textContent, inp = el("input", "adgir"), bitti = false;
@@ -192,14 +195,15 @@ article.topo .box.b0{background:#F2F2F2;border-left:5px solid #404040} article.t
 
   // ------------------------------------------------------------------ çizim
   var tTop = document.getElementById("t-top"), tDonem = document.getElementById("t-donem"), tDers = document.getElementById("t-ders"),
-      sDonem = document.getElementById("s-donem"), sDers = document.getElementById("s-ders"), panel = document.getElementById("panel");
+      r2 = document.getElementById("r2"), r3 = document.getElementById("r3"),
+      tKisim = document.getElementById("t-kisim"), tKonu = document.getElementById("t-konu"), panel = document.getElementById("panel");
 
   function ciz() {
     var t = S.top;
     sekmeler(tTop, N_TOP, t, function (i) { return ad("t" + i, "Bölüm " + (i + 1)); },
       function (i) { S.top = i; durumYaz(); ciz(); }, function (i) { return "t" + i; });
     var donemli = DONEMLI_TOP.indexOf(t) >= 0;
-    sDonem.hidden = tDonem.hidden = sDers.hidden = tDers.hidden = !donemli;
+    r2.hidden = !donemli; r3.hidden = true; tKisim.textContent = tKonu.textContent = "";
     if (!donemli) return notPaneli("t" + t, ad("t" + t, "Bölüm " + (t + 1)), "Bu ana sekmeye henüz dönem ve ders eklenmedi. Aşağıdaki alana not yazabilirsiniz.");
     var d = S.donem[t] || 0, dk = "t" + t + ".d" + d;
     sekmeler(tDonem, N_DONEM, d, function (i) { return ad("t" + t + ".d" + i, (i + 1) + ". Dönem"); },
@@ -239,18 +243,14 @@ article.topo .box.b0{background:#F2F2F2;border-left:5px solid #404040} article.t
     var K_ = S.kitap[id] || (S.kitap[id] = { kisim: 0, konu: {} });
     var g = Math.min(K_.kisim || 0, V.length - 1), G = V[g];
     var k = Math.min(K_.konu[g] || 0, G.konular.length - 1);
-    panel.textContent = "";
-    panel.appendChild(el("div", "seviye", baslik + " — kısım"));
-    var nK = el("nav", "tabs l4"); nK.setAttribute("role", "tablist"); panel.appendChild(nK);
+    panel.textContent = ""; r3.hidden = false;
+    var nK = tKisim;
     sekmeler(nK, V.length, g, function (i) { return V[i].ad; }, function (i) { K_.kisim = i; durumYaz(); kitapPaneli(id, baslik); });
-    panel.appendChild(el("div", "grupalt", G.alt));
-    panel.appendChild(el("div", "seviye", "Konu (" + G.konular.length + ")"));
-    var nT = el("nav", "tabs l5"); nT.setAttribute("role", "tablist"); panel.appendChild(nT);
+    var nT = tKonu;
     function git(i, gi) {
       if (gi != null) K_.kisim = gi;
       K_.konu[K_.kisim] = i; durumYaz(); kitapPaneli(id, baslik);
-      var y = panel.getBoundingClientRect().top + window.pageYOffset - 150;
-      try { window.scrollTo(0, Math.max(0, y)); } catch (e) {}
+      try { window.scrollTo(0, 0); } catch (e) {}
     }
     sekmeler(nT, G.konular.length, k, function (i) { return G.konular[i].kisa; }, function (i) { git(i); });
     var K = G.konular[k], art = el("article", id);
